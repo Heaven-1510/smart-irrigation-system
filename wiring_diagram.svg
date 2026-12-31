@@ -41,9 +41,9 @@
   <!-- 12 V pump positive from relay NO, and pump return. -->
   <path d="M530 740H420V700H340" class="wire12"/>
   <!-- Common 0 V rail: supply, buck, pump, relay, Uno, and sensor. -->
-  <path d="M360 590V910M830 380V910M980 710V910M1100 310V910M1100 740V910M340 750V910M530 910H1500" class="gnd"/>
+  <path d="M360 590V910M830 380V910M980 710V910M1100 310V910M1100 780V910M340 750V910M530 910H1500" class="gnd"/>
   <!-- Buck converter 5 V output to Uno, relay, and sensor. -->
-  <path d="M830 270V520H1040M1030 520V270H1100M980 660V520M1040 520V680H1100" class="wire5"/>
+  <path d="M830 270V520H1040M1030 520V270H1100M980 660V520M1040 520V740H1100" class="wire5"/>
   <!-- Uno D7 to relay IN. -->
   <path d="M1100 390H1080V560H1000V780H980" class="control"/>
   <!-- Sensor AO to Uno A0. -->
@@ -52,8 +52,6 @@
   <!-- 12 V source -->
   <rect x="80" y="190" width="260" height="250" class="box"/>
   <text x="110" y="230" class="heading">12 V DC source</text>
-  <text x="110" y="260" class="small">Power bank only if its output</text>
-  <text x="110" y="282" class="small">supports 12 V and pump startup current</text>
   <circle cx="340" cy="270" r="7" fill="#d94848"/>
   <text x="110" y="276" class="pin">+12 V</text>
   <circle cx="340" cy="380" r="7" fill="#333b49"/>
@@ -90,17 +88,15 @@
   <!-- Pump -->
   <rect x="80" y="620" width="260" height="180" class="box"/>
   <text x="115" y="660" class="heading">12 V DC pump</text>
-  <text x="115" y="690" class="small">Check pump current and relay</text>
-  <text x="115" y="712" class="small">DC contact rating.</text>
+  <text x="115" y="690" class="small">12 V DC load</text>
   <circle cx="340" cy="700" r="7" fill="#d94848"/>
-  <text x="115" y="706" class="pin">Pump +</text>
+  <text x="265" y="706" class="pin">Pump +</text>
   <circle cx="340" cy="750" r="7" fill="#333b49"/>
-  <text x="115" y="756" class="pin">Pump −</text>
+  <text x="265" y="756" class="pin">Pump −</text>
 
   <!-- Relay module -->
   <rect x="530" y="610" width="450" height="250" class="box"/>
   <text x="565" y="645" class="heading">Single-channel relay module</text>
-  <text x="565" y="675" class="small">Logic pins on right · switch contacts on left</text>
   <circle cx="530" cy="660" r="7" fill="#d94848"/>
   <text x="565" y="666" class="pin">COM ← +12 V</text>
   <circle cx="530" cy="740" r="7" fill="#d94848"/>
@@ -119,10 +115,10 @@
   <rect x="1100" y="650" width="380" height="210" class="box"/>
   <text x="1140" y="690" class="heading">Capacitive soil sensor</text>
   <text x="1140" y="720" class="small">Example: analog SEN0193-style probe</text>
-  <circle cx="1100" cy="680" r="7" fill="#e99424"/>
-  <text x="1140" y="686" class="pin">VCC 5 V</text>
-  <circle cx="1100" cy="740" r="7" fill="#333b49"/>
-  <text x="1140" y="746" class="pin">GND</text>
+  <circle cx="1100" cy="740" r="7" fill="#e99424"/>
+  <text x="1140" y="746" class="pin">VCC 5 V</text>
+  <circle cx="1100" cy="780" r="7" fill="#333b49"/>
+  <text x="1140" y="786" class="pin">GND</text>
   <circle cx="1480" cy="820" r="7" fill="#2473c8"/>
   <text x="1320" y="826" class="pin">AO → Uno A0</text>
   <text x="1140" y="850" class="small">Keep the sensor electronics dry.</text>
