@@ -26,6 +26,8 @@ The old prototype was described as using a 120 W power bank. A 120 W rating alon
 
 ## Wiring
 
+![Wiring diagram showing the Uno, sensor, relay, pump, 12 V source, and 5 V buck converter](wiring_diagram.svg)
+
 ### Sensor to Uno
 
 | Sensor | Arduino Uno |
