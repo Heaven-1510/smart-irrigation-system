@@ -1,0 +1,15 @@
+# Arduino IDE and common embedded build outputs
+build/
+.pio/
+.arduinoIDE/
+*.elf
+*.hex
+*.bin
+*.map
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
