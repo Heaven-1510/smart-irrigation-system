@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Smart irrigation system wiring diagram</title>
+  <desc id="desc">Arduino Uno reads a capacitive soil sensor and controls a single-channel relay. A 12 volt source powers a pump through the relay and a buck converter supplies 5 volt logic power.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, Segoe UI, Arial, sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 750; }
+      .subtitle { font-size: 17px; fill: #526078; }
+      .heading { font-size: 21px; font-weight: 700; }
+      .body { font-size: 17px; }
+      .small { font-size: 14px; fill: #526078; }
+      .pin { font-size: 15px; font-weight: 650; }
+      .box { fill: #ffffff; stroke: #aab5c5; stroke-width: 2; rx: 18; }
+      .wire12 { fill: none; stroke: #d94848; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .wire5 { fill: none; stroke: #e99424; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .gnd { fill: none; stroke: #333b49; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .signal { fill: none; stroke: #2473c8; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .control { fill: none; stroke: #7952b3; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#f4f7fb"/>
+  <text x="70" y="64" class="title">Smart Irrigation System — Wiring</text>
+  <text x="70" y="96" class="subtitle">Arduino Uno · capacitive soil sensor · single-channel relay · 12 V DC pump</text>
+
+  <!-- Legend -->
+  <g transform="translate(70 125)">
+    <path d="M0 0h42" class="wire12"/><text x="52" y="6" class="small">12 V pump supply</text>
+    <path d="M240 0h42" class="wire5"/><text x="292" y="6" class="small">regulated 5 V logic</text>
+    <path d="M510 0h42" class="gnd"/><text x="562" y="6" class="small">common GND</text>
+    <path d="M720 0h42" class="signal"/><text x="772" y="6" class="small">sensor signal</text>
+    <path d="M920 0h42" class="control"/><text x="972" y="6" class="small">relay control</text>
+  </g>
+
+  <!-- Wires are drawn before component boxes. -->
+  <!-- 12 V source to buck converter input. -->
+  <path d="M340 270H530" class="wire12"/>
+  <path d="M340 380H360V590H520V380H530" class="gnd"/>
+  <!-- 12 V branch to relay COM. -->
+  <path d="M405 270V565H510V660H530" class="wire12"/>
+  <!-- 12 V pump positive from relay NO, and pump return. -->
+  <path d="M530 740H420V700H340" class="wire12"/>
+  <!-- Common 0 V rail: supply, buck, pump, relay, Uno, and sensor. -->
+  <path d="M360 590V910M830 380V910M980 710V910M1100 310V910M1100 740V910M340 750V910M530 910H1500" class="gnd"/>
+  <!-- Buck converter 5 V output to Uno, relay, and sensor. -->
+  <path d="M830 270V520H1040M1030 520V270H1100M980 660V520M1040 520V680H1100" class="wire5"/>
+  <!-- Uno D7 to relay IN. -->
+  <path d="M1100 390H1080V560H1000V780H980" class="control"/>
+  <!-- Sensor AO to Uno A0. -->
+  <path d="M1480 820H1520V440H1480" class="signal"/>
+
+  <!-- 12 V source -->
+  <rect x="80" y="190" width="260" height="250" class="box"/>
+  <text x="110" y="230" class="heading">12 V DC source</text>
+  <text x="110" y="260" class="small">Power bank only if its output</text>
+  <text x="110" y="282" class="small">supports 12 V and pump startup current</text>
+  <circle cx="340" cy="270" r="7" fill="#d94848"/>
+  <text x="110" y="276" class="pin">+12 V</text>
+  <circle cx="340" cy="380" r="7" fill="#333b49"/>
+  <text x="110" y="386" class="pin">0 V / GND</text>
+
+  <!-- Buck converter -->
+  <rect x="530" y="190" width="300" height="250" class="box"/>
+  <text x="565" y="230" class="heading">DC-DC buck converter</text>
+  <text x="565" y="260" class="small">12 V in → regulated 5 V out</text>
+  <circle cx="530" cy="270" r="7" fill="#d94848"/>
+  <text x="565" y="278" class="pin">IN+ 12 V</text>
+  <circle cx="530" cy="380" r="7" fill="#333b49"/>
+  <text x="565" y="386" class="pin">IN− GND</text>
+  <circle cx="830" cy="270" r="7" fill="#e99424"/>
+  <text x="675" y="316" class="pin">OUT+ 5 V</text>
+  <circle cx="830" cy="380" r="7" fill="#333b49"/>
+  <text x="675" y="386" class="pin">OUT− GND</text>
+  <text x="565" y="420" class="small">Set and verify 5.0 V before connecting the Uno.</text>
+
+  <!-- Arduino Uno -->
+  <rect x="1100" y="170" width="380" height="320" class="box"/>
+  <text x="1140" y="215" class="heading">Arduino Uno</text>
+  <text x="1140" y="245" class="small">Use the 5 V pin only from regulated 5 V.</text>
+  <circle cx="1100" cy="270" r="7" fill="#e99424"/>
+  <text x="1140" y="276" class="pin">5V</text>
+  <circle cx="1100" cy="310" r="7" fill="#333b49"/>
+  <text x="1140" y="316" class="pin">GND</text>
+  <circle cx="1100" cy="390" r="7" fill="#7952b3"/>
+  <text x="1140" y="396" class="pin">D7 → relay IN</text>
+  <circle cx="1480" cy="440" r="7" fill="#2473c8"/>
+  <text x="1320" y="446" class="pin">A0 ← sensor AO</text>
+  <text x="1140" y="475" class="small">Disconnect external 5 V before plugging in USB.</text>
+
+  <!-- Pump -->
+  <rect x="80" y="620" width="260" height="180" class="box"/>
+  <text x="115" y="660" class="heading">12 V DC pump</text>
+  <text x="115" y="690" class="small">Check pump current and relay</text>
+  <text x="115" y="712" class="small">DC contact rating.</text>
+  <circle cx="340" cy="700" r="7" fill="#d94848"/>
+  <text x="115" y="706" class="pin">Pump +</text>
+  <circle cx="340" cy="750" r="7" fill="#333b49"/>
+  <text x="115" y="756" class="pin">Pump −</text>
+
+  <!-- Relay module -->
+  <rect x="530" y="610" width="450" height="250" class="box"/>
+  <text x="565" y="645" class="heading">Single-channel relay module</text>
+  <text x="565" y="675" class="small">Logic pins on right · switch contacts on left</text>
+  <circle cx="530" cy="660" r="7" fill="#d94848"/>
+  <text x="565" y="666" class="pin">COM ← +12 V</text>
+  <circle cx="530" cy="740" r="7" fill="#d94848"/>
+  <text x="565" y="746" class="pin">NO → pump +</text>
+  <text x="565" y="785" class="small">NC unused; use NO so the pump is off</text>
+  <text x="565" y="807" class="small">when the relay is not energized.</text>
+  <circle cx="980" cy="660" r="7" fill="#e99424"/>
+  <text x="835" y="666" class="pin">VCC 5 V</text>
+  <circle cx="980" cy="710" r="7" fill="#333b49"/>
+  <text x="835" y="716" class="pin">GND</text>
+  <circle cx="980" cy="780" r="7" fill="#7952b3"/>
+  <text x="835" y="786" class="pin">IN ← Uno D7</text>
+  <text x="565" y="840" class="small">Use a relay module with a driver, not a bare relay coil.</text>
+
+  <!-- Capacitive sensor -->
+  <rect x="1100" y="650" width="380" height="210" class="box"/>
+  <text x="1140" y="690" class="heading">Capacitive soil sensor</text>
+  <text x="1140" y="720" class="small">Example: analog SEN0193-style probe</text>
+  <circle cx="1100" cy="680" r="7" fill="#e99424"/>
+  <text x="1140" y="686" class="pin">VCC 5 V</text>
+  <circle cx="1100" cy="740" r="7" fill="#333b49"/>
+  <text x="1140" y="746" class="pin">GND</text>
+  <circle cx="1480" cy="820" r="7" fill="#2473c8"/>
+  <text x="1320" y="826" class="pin">AO → Uno A0</text>
+  <text x="1140" y="850" class="small">Keep the sensor electronics dry.</text>
+
+  <!-- Ground rail label -->
+  <rect x="540" y="890" width="360" height="42" rx="10" fill="#e5eaf0"/>
+  <text x="565" y="918" class="pin">COMMON GND / 0 V</text>
+
+  <!-- Notes -->
+  <rect x="80" y="950" width="1400" height="58" rx="12" fill="#fff7e8" stroke="#e7bf73" stroke-width="1.5"/>
+  <text x="105" y="976" class="small">Before powering: verify the bank's 12 V output and pump startup current. Never connect 12 V to the Uno 5V pin.</text>
+  <text x="105" y="998" class="small">Use a flyback diode across a brushed DC pump if the pump does not include suppression (diode cathode to pump +).</text>
+</svg>
+
