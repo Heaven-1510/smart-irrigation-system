@@ -13,6 +13,8 @@ The initial design assumes a DFRobot SEN0193 or a similar analog capacitive sens
 
 ## Parts
 
+See [BOM.md](BOM.md) for the full Bill of Materials table, power/current verification template, and calibration record.
+
 - Arduino Uno
 - Analog capacitive soil moisture sensor, such as DFRobot SEN0193
 - Single-channel relay module with a 5 V-compatible input
@@ -81,10 +83,17 @@ These limits are software safeguards, not a substitute for checking the pump, re
 ## Files
 
 - `smart_irrigation_system.ino` — Arduino sketch
+- `wiring_diagram.svg` — System wiring diagram
+- `BOM.md` — Bill of Materials, power verification, and calibration template
+- `LICENSE` — MIT License
 
 ## Next portfolio updates
 
 - Add photos of the actual build and wiring after the rebuild.
-- Record the exact pump, relay, sensor, and power-bank model numbers.
+- Record the exact pump, relay, sensor, and power-bank model numbers in `BOM.md`.
 - Add a measured calibration table and test notes from the finished hardware.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
